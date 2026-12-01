@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Test mouvement</title>
+<style>body{margin:0;padding:24px 18px;background:#140808;color:#fbe9ea;font:600 18px/1.5 -apple-system,sans-serif}h1{font-size:24px;margin:0 0 14px}
+button{width:100%;padding:18px;border:0;border-radius:40px;background:#fbe9ea;color:#140808;font:800 19px -apple-system,sans-serif;margin:14px 0}
+pre{white-space:pre-wrap;font:600 16px/1.55 ui-monospace,monospace;margin:0}#verdict{font-size:21px;color:#ffd36b;margin-top:14px}</style></head><body>
+<h1>Test du mouvement</h1><pre id="avant"></pre><button id="go">Tester le mouvement</button><pre id="apres">Touche le bouton, puis bouge ton iPhone.</pre><div id="verdict"></div>
+<script>
+const O=window.DeviceOrientationEvent,M=window.DeviceMotionEvent,oui=v=>v?'oui':'NON';
+const ios=(navigator.userAgent.match(/OS (\d+[_\d]*) like/)||[])[1];
+avant.textContent=`Adresse sécurisée : ${oui(isSecureContext)}
+Appli écran d'accueil : ${navigator.standalone?'oui':'non (navigateur)'}
+iOS annoncé : ${ios?ios.replace(/_/g,'.'):'inconnu'}
+Capteur orientation : ${oui(O)}
+Demande d'autorisation : ${O&&O.requestPermission?'disponible':'absente'}
+Capteur mouvement : ${oui(M)}`;
+let nO=0,nM=0,val='aucune',rot='aucune',reponse='pas encore demandée';
+const f=v=>v==null?'vide':v.toFixed(0);
+function affiche(){apres.textContent=`Réponse de l'iPhone : ${reponse}
+Signaux orientation : ${nO}
+Dernière valeur : ${val}
+Signaux mouvement : ${nM}
+Rotation : ${rot}`}
+function ecouter(){addEventListener('deviceorientation',e=>{nO++;val=`gauche-droite ${f(e.gamma)} · avant-arrière ${f(e.beta)}`;affiche()});
+ addEventListener('devicemotion',e=>{nM++;const r=e.rotationRate;if(r)rot=`${f(r.alpha)} / ${f(r.beta)} / ${f(r.gamma)}`;affiche()})}
+let lance=false;
+function conclure(){setTimeout(()=>{verdict.textContent=nO&&val.indexOf('vide')<0?'Le capteur répond : le mouvement peut marcher.':'Aucun signal utilisable du capteur.'},4000)}
+go.onclick=()=>{if(!lance){lance=true;ecouter()}
+ if(O&&O.requestPermission){reponse='en attente…';affiche();O.requestPermission().then(r=>{reponse=r;affiche();conclure()}).catch(e=>{reponse=e.name+' : '+e.message;affiche();conclure()})}
+ else{reponse='rien à demander';affiche();conclure()}};
+</script></body></html>
