@@ -9,9 +9,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{height:100%;overflow:hidden;background:#0b0404;touch-action:none}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-family:"Avenir Next Condensed","AvenirNextCondensed-DemiBold",sans-serif;
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Avenir Next Condensed","AvenirNextCondensed-DemiBold",sans-serif;
  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 42%,#3a1a1d 0,#140808 45%,#070202 100%)}
-#scene{perspective:1300px;width:min(88vw,calc((100vh - 215px)*0.716),440px);width:min(88vw,calc((100dvh - 215px)*0.716),440px);cursor:pointer;aspect-ratio:750/1047;container-type:inline-size}
+#scene{perspective:1300px;width:min(88vw,calc((100vh - 170px)*0.716),440px);width:min(88vw,calc((100dvh - 170px)*0.716),440px);cursor:pointer;aspect-ratio:750/1047;container-type:inline-size}
 #incline,#retourne{width:100%;height:100%;transform-style:preserve-3d}
 #incline{transform:rotateX(calc(var(--y,0)*-13deg)) rotateY(calc(var(--x,0)*15deg))}
 #retourne{position:relative;transition:transform .75s cubic-bezier(.3,1.35,.5,1)}
@@ -34,13 +34,26 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .tourne{animation:tour 24s linear infinite;transform-origin:0 0}
 @keyframes tour{to{transform:rotate(-360deg)}}
 .dessus{pointer-events:none}
-nav{display:flex;flex-direction:column;align-items:center;gap:14px}
-.eclat{background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(6px 7px 0 #8e2f3c);transition:transform .12s}
-.eclat:active{transform:translate(4px,5px);filter:drop-shadow(2px 2px 0 #8e2f3c)}
-.eclat span{display:block;background:#fef4f4;color:#140808;padding:15px 42px 14px;font:900 21px "HelveticaNeue-CondensedBlack","Helvetica Neue",sans-serif;letter-spacing:.07em;text-transform:uppercase;
- clip-path:polygon(0 14%,44% 9%,50% 0,56% 9%,100% 6%,96% 50%,100% 90%,57% 92%,50% 100%,43% 92%,1% 96%,5% 52%)}
-#mouvement{filter:drop-shadow(5px 6px 0 #fef4f4)}#mouvement span{background:#8e2f3c;color:#fef4f4;font-size:18px}
-[hidden]{display:none!important}
+nav{display:flex;align-items:center;gap:12px;margin-top:22px}
+.verre{height:52px;border-radius:30px;border:1px solid rgba(251,233,234,.28);background:rgba(251,233,234,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fbe9ea;cursor:pointer;display:grid;place-items:center;transition:transform .12s,background .2s}
+.verre:active{transform:scale(.95);background:rgba(251,233,234,.16)}
+.rond{width:52px;padding:0}
+.mot{padding:0 26px;font:600 14px "Avenir Next Condensed",sans-serif;letter-spacing:.3em;text-transform:uppercase}
+#scene{transition:width .6s cubic-bezier(.3,1.1,.4,1)}
+#texte{width:min(88vw,440px);max-height:0;opacity:0;overflow:auto;touch-action:pan-y;color:#fbe9ea;visibility:hidden;
+ transition:max-height .6s cubic-bezier(.3,1,.4,1),opacity .35s,margin .6s,visibility 0s .6s}
+.ouvert #scene{width:min(52vw,calc(34vh*0.716));width:min(52vw,calc(34dvh*0.716))}
+.ouvert #texte{max-height:calc(66vh - 150px);max-height:calc(66dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));opacity:1;visibility:visible;margin-top:22px;transition:max-height .6s cubic-bezier(.3,1,.4,1),opacity .5s .15s,margin .6s}
+#texte h2{font:900 27px "HelveticaNeue-CondensedBlack","Helvetica Neue",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-shadow:2px 3px 0 #8e2f3c;margin:2px 0 10px;display:flex;align-items:center;gap:12px}
+#texte h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(251,233,234,.45),transparent)}
+#texte p{font:500 17px/1.38 "Avenir Next Condensed",sans-serif;color:rgba(251,233,234,.82);margin-bottom:9px}
+.ouvert #texte{padding-bottom:26px}#texte{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+#texte h3{font:700 12px "Avenir Next Condensed",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d98794;margin:16px 0 6px}
+#texte b{color:#fef4f4;font-weight:700}
+#texte .chapeau{font:italic 600 21px/1.3 "Avenir Next Condensed",sans-serif;color:#fef4f4;margin-top:4px}
+#texte p+.chapeau{margin-top:16px}
+#texte a{display:inline-block;margin-top:4px;color:#fbe9ea;font:700 13px "Avenir Next Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #8e2f3c;padding-bottom:5px;-webkit-user-select:none}
+#texte a::after{content:" →"}
 #info{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 6px);text-align:center;color:#fbe9ea;font-size:14px;opacity:.85}
 .gros{font-family:"HelveticaNeue-CondensedBlack","Helvetica Neue","Arial Narrow",sans-serif;font-weight:900;font-stretch:condensed}
 .titre{font-weight:800}
@@ -77,7 +90,17 @@ nav{display:flex;flex-direction:column;align-items:center;gap:14px}
   </svg>
  </div></div>
 </div></div></div>
-<nav><button id="envoyer" class="eclat"><span>Envoyer ma carte</span></button><button id="mouvement" class="eclat" hidden><span>Activer le mouvement</span></button></nav>
+<section id="texte"><h2>Producteur · Artiste</h2>
+<p class="chapeau">Tout part de mes racines.</p>
+<h3>Ma musique</h3>
+<p>Je viens de La Réunion. Ma musique est <b>new wave</b>, sous influence afro-descendante.</p>
+<p>J’écris en français et en créole : la résistance, la fierté, le sacrifice.</p>
+<h3>Ton son</h3>
+<p>Ce que je construis pour moi, je le construis aussi avec toi. <b>J’enregistre, je mixe, je vends mes prods.</b></p>
+<p class="chapeau">Tu as un morceau en tête ?<br>On le fait exister.</p>
+<a href="https://linktr.ee/meffzedd" target="_blank" rel="noopener">Écouter et me contacter</a>
+</section>
+<nav><button id="plus" class="verre mot" aria-expanded="false">En savoir plus</button><button id="envoyer" class="verre rond" aria-label="Envoyer ma carte"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3M8.2 6.4 12 2.8l3.8 3.6M8 10H6v11h12V10h-2"/></svg></button></nav>
 <p id="info" role="status"></p>
 <script>
 const NS='http://www.w3.org/2000/svg',el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -100,15 +123,17 @@ function boucle(t){if(t-dernier>(gyro?4000:2500)){but.x=Math.sin(t/1300)*.45;but
  racine.setProperty('--x',pos.x.toFixed(4));racine.setProperty('--y',pos.y.toFixed(4));racine.setProperty('--f',Math.min(1,Math.hypot(pos.x,pos.y)).toFixed(3));requestAnimationFrame(boucle)}
 requestAnimationFrame(boucle);
 const D=window.DeviceOrientationEvent,dire=t=>{info.textContent=t};
-function orientation(e){if(e.gamma===null||e.beta===null)return;if(!gyro){gyro=true;mouvement.hidden=true;dire('')}
+function orientation(e){if(e.gamma===null||e.beta===null)return;if(!gyro){gyro=true;dire('')}
  if(!base)base={g:e.gamma,b:e.beta};
  // la position de repos suit doucement la main
  base.g+=(e.gamma-base.g)*.005;base.b+=(e.beta-base.b)*.005;viser((e.gamma-base.g)/14,(e.beta-base.b)/14)}
 const ecouter=()=>addEventListener('deviceorientation',orientation);
-if(D){ecouter();if(D.requestPermission)mouvement.hidden=false}
-mouvement.onclick=()=>{D.requestPermission().then(r=>{if(r!=='granted'){dire('L’iPhone refuse le mouvement ('+r+')');return}
-  mouvement.hidden=true;ecouter();setTimeout(()=>{if(!gyro)dire('Mouvement autorisé, mais rien n’arrive')},2500)})
- .catch(e=>dire('Mouvement impossible : '+e.name+' · '+e.message))};
+if(D)ecouter();
+let demande=false;
+function demander(){if(demande||gyro||!D||!D.requestPermission)return;demande=true;
+ D.requestPermission().then(r=>{if(r!=='granted'){dire('L’iPhone refuse le mouvement ('+r+')');return}
+  ecouter();setTimeout(()=>{if(!gyro)dire('Mouvement autorisé, mais rien n’arrive')},2500)})
+ .catch(e=>{demande=false;dire('Mouvement impossible : '+e.name)})}
 const retourner=()=>document.body.classList.toggle('dos');
 if(fige.get('face')==='dos')retourner();
 const suivre=e=>{const r=scene.getBoundingClientRect();viser((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)};
@@ -117,10 +142,19 @@ let glisse=false;
 scene.addEventListener('pointerdown',e=>{depart=[e.clientX,e.clientY];glisse=false;suivre(e)});
 scene.addEventListener('pointerup',e=>{glisse=!!depart&&Math.hypot(e.clientX-depart[0],e.clientY-depart[1])>12;depart=null});
 // un toucher retourne la carte
-scene.addEventListener('click',()=>{if(!glisse)retourner()});
+scene.addEventListener('click',()=>{demander();if(!glisse)retourner()});
+const ouvrir=()=>{const o=document.body.classList.toggle('ouvert');plus.textContent=o?'Fermer':'En savoir plus';plus.setAttribute('aria-expanded',o)};
+plus.onclick=()=>{demander();ouvrir()};
+if(fige.has('plus'))ouvrir();
 // le partage doit partir directement du toucher
 const copier=async url=>{try{await navigator.clipboard.writeText(url);dire('Lien copié : colle-le dans un message')}catch(e){dire(url)}};
 envoyer.onclick=()=>{const url=location.origin+location.pathname;if(!navigator.share)return copier(url);
  navigator.share({title:'MeffZedd',url}).catch(e=>{if(e.name!=='AbortError'){copier(url)}})};
+// à chaque ouverture ou retour sur l'appli : reprend la dernière version publiée
+const VERSION='50688e9a3d';
+const verifier=()=>{if(location.protocol!=='https:'||document.visibilityState!=='visible')return;
+ fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();
+  if(v&&v!==VERSION&&sessionStorage.getItem('v')!==v){sessionStorage.setItem('v',v);location.reload()}}).catch(()=>{})};
+addEventListener('visibilitychange',verifier);addEventListener('pageshow',verifier);
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 </script></body></html>
