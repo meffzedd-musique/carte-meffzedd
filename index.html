@@ -19,12 +19,12 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:5.2cqw;padding:2.3cqw;
  background:linear-gradient(calc(125deg + var(--x,0)*70deg),#f7d9d9,#8e2f3c 18%,#fef4f4 34%,#c98a94 50%,#fff 62%,#8e2f3c 80%,#f7d9d9);
  box-shadow:calc(var(--x,0)*-22px) calc(24px - var(--y,0)*18px) 55px rgba(0,0,0,.65),0 0 45px rgba(199,92,112,.22)}
-#verso{transform:rotateY(180deg)}
+#verso{transform:rotateY(180deg)} /* on cache aussi la face de derrière, au milieu du retournement */ .face{visibility:visible;transition:visibility 0s .2s}#verso,.dos #recto{visibility:hidden}.dos #verso{visibility:visible}
 .dedans{position:relative;width:100%;height:100%;border-radius:3.4cqw;overflow:hidden;background:#140808;isolation:isolate}
 .dedans>svg,.effet{position:absolute;inset:0;width:100%;height:100%;display:block}
 .effet{pointer-events:none}
-.arc{background:repeating-linear-gradient(112deg,transparent 0 7%,#ff5a7a 11%,#ffd36b 15%,#7dffc4 19%,#69b8ff 23%,#c58bff 27%,transparent 31% 40%);
- background-size:260% 260%;background-position:calc(50% + var(--x,0)*55%) calc(50% + var(--y,0)*55%);mix-blend-mode:color-dodge;opacity:calc(.13 + var(--f,0)*.22)}
+.arc{background:repeating-linear-gradient(112deg,transparent 0 7%,rgba(255,90,122,.30) 11%,rgba(255,211,107,.24) 15%,rgba(125,255,196,.22) 19%,rgba(105,184,255,.24) 23%,rgba(197,139,255,.28) 27%,transparent 31% 40%);
+ background-size:260% 260%;background-position:calc(50% + var(--x,0)*55%) calc(50% + var(--y,0)*55%);mix-blend-mode:screen;opacity:calc(.55 + var(--f,0)*.4)}
 .voile{background:linear-gradient(calc(115deg + var(--y,0)*25deg),transparent 25%,rgba(255,120,150,.22) 40%,rgba(130,220,255,.2) 50%,rgba(255,225,140,.16) 60%,transparent 75%);
  background-size:220% 220%;background-position:calc(50% - var(--x,0)*90%) calc(50% - var(--y,0)*70%);mix-blend-mode:screen;opacity:.75}
 .paillettes{background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/13px 13px,radial-gradient(circle,#ffd9f0 0 .8px,transparent 1.4px) 6px 8px/19px 19px;
@@ -42,8 +42,8 @@ nav{display:flex;align-items:center;gap:12px;margin-top:22px}
 #scene{transition:width .6s cubic-bezier(.3,1.1,.4,1)}
 #texte{width:min(88vw,440px);max-height:0;opacity:0;overflow:auto;touch-action:pan-y;color:#fbe9ea;visibility:hidden;
  transition:max-height .6s cubic-bezier(.3,1,.4,1),opacity .35s,margin .6s,visibility 0s .6s}
-.ouvert #scene{width:min(52vw,calc(34vh*0.716));width:min(52vw,calc(34dvh*0.716))}
-.ouvert #texte{max-height:calc(66vh - 150px);max-height:calc(66dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));opacity:1;visibility:visible;margin-top:22px;transition:max-height .6s cubic-bezier(.3,1,.4,1),opacity .5s .15s,margin .6s}
+.ouvert #scene{width:min(44vw,calc(28vh*0.716));width:min(44vw,calc(28dvh*0.716))}
+.ouvert #texte{max-height:calc(72vh - 150px);max-height:calc(72dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));opacity:1;visibility:visible;margin-top:22px;transition:max-height .6s cubic-bezier(.3,1,.4,1),opacity .5s .15s,margin .6s}
 #texte h2{font:900 27px "HelveticaNeue-CondensedBlack","Helvetica Neue",sans-serif;text-transform:uppercase;letter-spacing:.02em;text-shadow:2px 3px 0 #8e2f3c;margin:2px 0 10px;display:flex;align-items:center;gap:12px}
 #texte h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(251,233,234,.45),transparent)}
 #texte p{font:500 17px/1.38 "Avenir Next Condensed",sans-serif;color:rgba(251,233,234,.82);margin-bottom:9px}
@@ -54,6 +54,19 @@ nav{display:flex;align-items:center;gap:12px;margin-top:22px}
 #texte p+.chapeau{margin-top:16px}
 #texte a{display:inline-block;margin-top:4px;color:#fbe9ea;font:700 13px "Avenir Next Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #8e2f3c;padding-bottom:5px;-webkit-user-select:none}
 #texte a::after{content:" →"}
+#texte h2{font-size:26px;margin-bottom:6px;white-space:nowrap}
+#texte .sur{font:700 12px "Avenir Next Condensed",sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#d98794;margin-bottom:4px}
+#texte .chapeau{margin:0;font-size:20px}#texte p+.chapeau{margin-top:18px}#texte h2+.chapeau{margin-top:0}
+#texte h3{margin:13px 0 6px}
+#texte ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:10px}
+#texte li{font:700 14px "Avenir Next Condensed",sans-serif;letter-spacing:.06em;color:#fef4f4;border:1px solid rgba(217,135,148,.75);border-radius:20px;padding:5px 13px}
+#texte .influences{font-size:15px;font-weight:700;color:#fef4f4;line-height:1.45}
+#texte .influences span{font-weight:500;font-style:italic;color:#d98794;margin-right:4px}
+#texte .note{font-size:13px;opacity:.65}
+.cta{display:none;flex:1;height:52px;border-radius:30px;background:#fef4f4;color:#140808;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;
+ font:700 13px "Avenir Next Condensed",sans-serif;letter-spacing:.11em;text-transform:uppercase;text-decoration:none;transition:transform .12s}
+.cta:active{transform:scale(.96)}.ouvert .cta{display:flex}
+.ouvert nav{width:min(92vw,440px);gap:10px;margin-top:8px}.verre{flex:none}
 #info{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 6px);text-align:center;color:#fbe9ea;font-size:14px;opacity:.85}
 .gros{font-family:"HelveticaNeue-CondensedBlack","Helvetica Neue","Arial Narrow",sans-serif;font-weight:900;font-stretch:condensed}
 .titre{font-weight:800}
@@ -90,17 +103,19 @@ nav{display:flex;align-items:center;gap:12px;margin-top:22px}
   </svg>
  </div></div>
 </div></div></div>
-<section id="texte"><h2>Producteur · Artiste</h2>
+<section id="texte"><p class="sur">La Réunion</p>
+<h2>Producteur · Artiste</h2>
 <p class="chapeau">Tout part de mes racines.</p>
 <h3>Ma musique</h3>
-<p>Je viens de La Réunion. Ma musique est <b>new wave</b>, sous influence afro-descendante.</p>
-<p>J’écris en français et en créole : la résistance, la fierté, le sacrifice.</p>
+<p>Je fais une musique <b>new wave</b>, aux influences afro-descendantes. J’écris en français et en créole réunionnais : la résistance, la fierté, le sacrifice.</p>
+<p class="influences"><span>Influences</span> Theodora · Satine · 55ASKY · Tame Impala · Ino Casablanca · H JeuneCrack</p>
 <h3>Ton son</h3>
-<p>Ce que je construis pour moi, je le construis aussi avec toi. <b>J’enregistre, je mixe, je vends mes prods.</b></p>
+<ul><li>Enregistrement</li><li>Mixage</li><li>Prods</li></ul>
+<p>Artiste émergent à La Réunion ? Ce que je construis pour moi, je peux le construire avec toi.</p>
+<p class="note">Je produis sur FL Studio.</p>
 <p class="chapeau">Tu as un morceau en tête ?<br>On le fait exister.</p>
-<a href="https://linktr.ee/meffzedd" target="_blank" rel="noopener">Écouter et me contacter</a>
 </section>
-<nav><button id="plus" class="verre mot" aria-expanded="false">En savoir plus</button><button id="envoyer" class="verre rond" aria-label="Envoyer ma carte"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3M8.2 6.4 12 2.8l3.8 3.6M8 10H6v11h12V10h-2"/></svg></button></nav>
+<nav><button id="plus" class="verre mot" aria-expanded="false">En savoir plus</button><a id="cta" class="cta" href="https://linktr.ee/meffzedd" target="_blank" rel="noopener">Écouter et me contacter</a><button id="envoyer" class="verre rond" aria-label="Envoyer ma carte"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3M8.2 6.4 12 2.8l3.8 3.6M8 10H6v11h12V10h-2"/></svg></button></nav>
 <p id="info" role="status"></p>
 <script>
 const NS='http://www.w3.org/2000/svg',el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -143,7 +158,9 @@ scene.addEventListener('pointerdown',e=>{depart=[e.clientX,e.clientY];glisse=fal
 scene.addEventListener('pointerup',e=>{glisse=!!depart&&Math.hypot(e.clientX-depart[0],e.clientY-depart[1])>12;depart=null});
 // un toucher retourne la carte
 scene.addEventListener('click',()=>{demander();if(!glisse)retourner()});
-const ouvrir=()=>{const o=document.body.classList.toggle('ouvert');plus.textContent=o?'Fermer':'En savoir plus';plus.setAttribute('aria-expanded',o)};
+const croix='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const ouvrir=()=>{const o=document.body.classList.toggle('ouvert');plus.innerHTML=o?croix:'En savoir plus';
+ plus.classList.toggle('mot',!o);plus.classList.toggle('rond',o);plus.setAttribute('aria-label',o?'Fermer':'En savoir plus');plus.setAttribute('aria-expanded',o);if(!o)texte.scrollTop=0};
 plus.onclick=()=>{demander();ouvrir()};
 if(fige.has('plus'))ouvrir();
 // le partage doit partir directement du toucher
@@ -151,7 +168,7 @@ const copier=async url=>{try{await navigator.clipboard.writeText(url);dire('Lien
 envoyer.onclick=()=>{const url=location.origin+location.pathname;if(!navigator.share)return copier(url);
  navigator.share({title:'MeffZedd',url}).catch(e=>{if(e.name!=='AbortError'){copier(url)}})};
 // à chaque ouverture ou retour sur l'appli : reprend la dernière version publiée
-const VERSION='50688e9a3d';
+const VERSION='b347a554d6';
 const verifier=()=>{if(location.protocol!=='https:'||document.visibilityState!=='visible')return;
  fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();
   if(v&&v!==VERSION&&sessionStorage.getItem('v')!==v){sessionStorage.setItem('v',v);location.reload()}}).catch(()=>{})};
