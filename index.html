@@ -23,8 +23,7 @@ body::after{bottom:-52vmax;right:-52vmax;-webkit-mask-image:radial-gradient(circ
 #scene{perspective:1300px;width:min(calc(var(--w)*88),calc((var(--h)*100 - 170px)*0.716),440px);cursor:pointer;aspect-ratio:750/1047;container-type:inline-size}
 #incline,#retourne{width:100%;height:100%;transform-style:preserve-3d}
 #incline{will-change:transform}
-#retourne{position:relative;transition:transform .85s cubic-bezier(.45,.05,.2,1)}
-.dos #retourne{transform:rotateY(180deg)}
+#retourne{position:relative;}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:5.2cqw;padding:1.6cqw;background:var(--noir);
  box-shadow:0 10px 24px rgba(11,11,13,.2)}
 #recto{transform:translateZ(1px)}#verso{transform:rotateY(180deg) translateZ(1px)}
@@ -187,19 +186,26 @@ function tenirDroit(){const angle=(screen.orientation&&screen.orientation.angle)
 addEventListener('resize',tenirDroit);addEventListener('orientationchange',()=>setTimeout(tenirDroit,60));tenirDroit();
 // retournement : la carte suit le doigt ; un grand coup de doigt la fait tourner un moment, un petit geste la fait revenir ou passer de l'autre côté
 let ang=0,glisse=false,drag=null;
-const pose=(a,duree)=>{retourne.style.transition=duree?`transform ${duree}ms cubic-bezier(.18,.75,.22,1)`:'none';retourne.style.transform=`rotateY(${a}deg)`};
-const allerA=(final)=>{const d=Math.min(1700,520+Math.abs(final-ang)*2.6);pose(final,d);ang=final;
- document.body.classList.toggle('dos',((Math.round(final/180)%2)+2)%2===1);
- try{retourne.animate([{scale:1},{scale:1.08,offset:.4},{scale:1}],{duration:d,easing:'ease-in-out'})}catch(e){}};
-const retourner=()=>allerA(Math.round(ang/180)*180+180);
-if(fige.get('face')==='dos'){ang=180;pose(180,0);document.body.classList.add('dos')}
+// le tour est calculé image par image : on choisit nous-mêmes quelle face montrer (Safari ne cache pas toujours le dos)
+let anim=null;
+const rendre=(a,sc=1)=>{retourne.style.transform=`scale(${sc.toFixed(3)}) rotateY(${a.toFixed(2)}deg)`;const c=Math.cos(a*Math.PI/180);
+ recto.style.visibility=c>=0?'visible':'hidden';verso.style.visibility=c>=0?'hidden':'visible'};
+const pose=a=>{anim=null;ang=a;rendre(a)};
+const allerA=(final,doux)=>{const d=Math.min(1700,520+Math.abs(final-ang)*2.6);anim={a0:ang,a1:final,t0:performance.now(),d,doux};
+ document.body.classList.toggle('dos',((Math.round(final/180)%2)+2)%2===1)};
+const retourner=()=>allerA(Math.round(ang/180)*180+180,true);
+function tour(now){requestAnimationFrame(tour);if(!anim)return;const p=Math.min(1,(now-anim.t0)/anim.d);
+ const e=anim.doux?(p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2):1-Math.pow(1-p,3.4);
+ ang=anim.a0+(anim.a1-anim.a0)*e;rendre(ang,1+.08*Math.sin(Math.PI*p));if(p>=1){ang=anim.a1;rendre(ang);anim=null}}
+requestAnimationFrame(tour);rendre(0);
+if(fige.get('face')==='dos'){pose(180);document.body.classList.add('dos')}
 const suivre=e=>{if(document.body.classList.contains('couche')||(gyro&&!depart))return;const r=scene.getBoundingClientRect();viser((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1,'main')};
 addEventListener('pointermove',suivre);
 scene.addEventListener('pointerdown',e=>{depart=[e.clientX,e.clientY];glisse=false;
  drag={x:e.clientX,a:ang,l:scene.getBoundingClientRect().width,pts:[[e.clientX,performance.now()]],actif:false};try{scene.setPointerCapture(e.pointerId)}catch(_){}suivre(e)});
 scene.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;
- if(!drag.actif&&Math.abs(dx)>8){drag.actif=true;glisse=true;pose(ang,0)}
- if(!drag.actif)return;ang=drag.a+dx*180/drag.l;pose(ang,0);
+ if(!drag.actif&&Math.abs(dx)>8){drag.actif=true;glisse=true;anim=null}
+ if(!drag.actif)return;ang=drag.a+dx*180/drag.l;rendre(ang,1);
  const t=performance.now();drag.pts.push([e.clientX,t]);while(drag.pts.length>2&&t-drag.pts[0][1]>90)drag.pts.shift()});
 const fin=e=>{depart=null;if(!drag)return;const d=drag;drag=null;if(!d.actif)return;
  const p=d.pts,dt=Math.max(1,p[p.length-1][1]-p[0][1]),v=(p[p.length-1][0]-p[0][0])/dt; // px par ms
@@ -219,7 +225,7 @@ const copier=async url=>{try{await navigator.clipboard.writeText(url);dire('Lien
 envoyer.onclick=()=>{const url=location.origin+location.pathname;if(!navigator.share)return copier(url);
  navigator.share({title:'MeffZedd',url}).catch(e=>{if(e.name!=='AbortError'){copier(url)}})};
 // à chaque ouverture ou retour sur l'appli : reprend la dernière version publiée
-const VERSION='4a68ac7dcb';
+const VERSION='84044747f2';
 const verifier=()=>{if(location.protocol!=='https:'||document.visibilityState!=='visible')return;
  fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();
   if(v&&v!==VERSION&&sessionStorage.getItem('v')!==v){sessionStorage.setItem('v',v);location.reload()}}).catch(()=>{})};
