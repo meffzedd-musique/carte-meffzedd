@@ -76,7 +76,7 @@ nav{display:flex;align-items:center;gap:12px;margin-top:22px}
 .a-pts,.a-sil,.a-spi,.a-ann{transform-box:fill-box;transform-origin:50% 50%}
 .a-pts{animation:scint 2.6s ease-in-out infinite alternate}
 .a-sil{transform-origin:50% 100%;animation:respire 4.2s ease-in-out infinite alternate}
-.a-spi{animation:tourne 16s linear infinite}
+.a-spi{animation:tourne 160s linear infinite}
 .a-ann{animation:tourne 70s linear infinite reverse}
 @keyframes scint{from{opacity:.55}to{opacity:1}}
 @keyframes respire{from{transform:translateY(0) scale(1)}to{transform:translateY(-5px) scale(1.012)}}
@@ -205,7 +205,7 @@ const copier=async url=>{try{await navigator.clipboard.writeText(url);dire('Lien
 envoyer.onclick=()=>{const url=location.origin+location.pathname;if(!navigator.share)return copier(url);
  navigator.share({title:'MeffZedd',url}).catch(e=>{if(e.name!=='AbortError'){copier(url)}})};
 // à chaque ouverture ou retour sur l'appli : reprend la dernière version publiée
-const VERSION='26473cb350';
+const VERSION='b44e831354';
 const verifier=()=>{if(location.protocol!=='https:'||document.visibilityState!=='visible')return;
  fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();
   if(v&&v!==VERSION&&sessionStorage.getItem('v')!==v){sessionStorage.setItem('v',v);location.reload()}}).catch(()=>{})};
