@@ -82,7 +82,24 @@ nav{display:flex;align-items:center;gap:12px;margin-top:22px}
 @keyframes tourne{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.a-pts,.a-sil,.a-spi,.a-ann{animation:none}}
 body.couche{position:fixed;padding:47px 0 30px}
+/* fond vivant et discret : points roses qui dérivent, nuages roses très transparents, fin halo qui respire */
+body::before,body::after{animation:derive 14s linear infinite}
+@keyframes derive{to{background-position:15px 15px}}
+body::after{animation-direction:reverse}
+#nuage{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#nuage i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.2),rgba(255,79,163,.07) 45%,transparent 70%);will-change:transform}
+#nuage i:nth-child(1){width:90vmax;height:90vmax;left:-35vmax;top:12vh;animation:nue1 26s ease-in-out infinite alternate}
+#nuage i:nth-child(2){width:80vmax;height:80vmax;right:-38vmax;top:-14vh;animation:nue2 31s ease-in-out infinite alternate}
+#nuage i:nth-child(3){width:70vmax;height:70vmax;left:5vmax;bottom:-42vmax;animation:nue1 36s ease-in-out infinite alternate-reverse}
+@keyframes nue1{from{transform:translate(0,0) scale(1)}to{transform:translate(9vmax,-6vmax) scale(1.18)}}
+@keyframes nue2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-8vmax,7vmax) scale(.92)}}
+#halo{position:fixed;left:50%;top:calc(50% - 28px);width:min(118vw,540px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:0;border-radius:50%;
+ background:radial-gradient(closest-side,transparent 66%,rgba(255,79,163,.16) 72%,transparent 78%);animation:halo 5s ease-in-out infinite;transition:opacity .4s}
+@keyframes halo{0%,100%{transform:scale(.97);opacity:.55}50%{transform:scale(1.05);opacity:1}}
+.ouvert #halo{opacity:0;animation:none}
+@media (prefers-reduced-motion:reduce){body::before,body::after,#nuage i,#halo{animation:none}}
 </style></head><body>
+<div id="nuage"><i></i><i></i><i></i></div><div id="halo"></div>
 <div id="scene"><div id="incline"><div id="retourne">
  <div class="face" id="recto"><div class="dedans">
   <div class="plan fond"><div class="roue" style="top:36%"><svg viewBox="-800 -800 1600 1600"><path class="spirale"/></svg></div></div>
@@ -225,7 +242,7 @@ const copier=async url=>{try{await navigator.clipboard.writeText(url);dire('Lien
 envoyer.onclick=()=>{const url=location.origin+location.pathname;if(!navigator.share)return copier(url);
  navigator.share({title:'MeffZedd',url}).catch(e=>{if(e.name!=='AbortError'){copier(url)}})};
 // à chaque ouverture ou retour sur l'appli : reprend la dernière version publiée
-const VERSION='84044747f2';
+const VERSION='9d312987cd';
 const verifier=()=>{if(location.protocol!=='https:'||document.visibilityState!=='visible')return;
  fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();
   if(v&&v!==VERSION&&sessionStorage.getItem('v')!==v){sessionStorage.setItem('v',v);location.reload()}}).catch(()=>{})};
