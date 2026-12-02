@@ -27,7 +27,7 @@ body::after{bottom:-52vmax;right:-52vmax;-webkit-mask-image:radial-gradient(circ
 .dos #retourne{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:5.2cqw;padding:1.6cqw;background:var(--noir);
  box-shadow:0 10px 24px rgba(11,11,13,.2)}
-#recto{transform:translateZ(1px)}#verso{transform:rotateY(180deg) translateZ(1px)}.face *{-webkit-backface-visibility:hidden;backface-visibility:hidden} .face{visibility:visible;transition:visibility 0s .2s}#verso,.dos #recto{visibility:hidden}.dos #verso{visibility:visible}
+#recto{transform:translateZ(1px)}#verso{transform:rotateY(180deg) translateZ(1px)}
 .dedans{position:relative;width:100%;height:100%;border-radius:4cqw;overflow:hidden;background:var(--rose);isolation:isolate}
 .dedans>svg,.plan,.plan>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .plan,.holo{pointer-events:none;will-change:transform}
@@ -100,7 +100,7 @@ body.couche{position:fixed;padding:47px 0 30px}
    </g>
   </svg></div>
   <i class="holo arc"></i><i class="holo paillettes"></i><i class="holo reflet"></i>
-  <div class="dessus" style="position:absolute;left:12%;top:4.5%;width:76%;height:5.4%"><div class="glass" style="width:100%;height:100%;border-radius:99px;display:grid;place-items:center;font:700 3.9cqw var(--police);letter-spacing:.2em;color:#0b0b0d;text-transform:uppercase">Producteur · Artiste</div></div>
+  <div class="dessus" style="position:absolute;left:12%;top:4.5%;width:76%;height:5.4%"><div style="background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.65);box-shadow:inset 0 3px 3px rgba(255,255,255,.5),inset 0 -3px 3px rgba(255,255,255,.3);width:100%;height:100%;border-radius:99px;display:grid;place-items:center;font:700 3.9cqw var(--police);letter-spacing:.2em;color:#0b0b0d;text-transform:uppercase">Producteur · Artiste</div></div>
   <svg class="dessus" viewBox="0 0 750 1047" style="position:absolute;inset:0"><text x="375" y="985" text-anchor="middle" font-size="40" fill="#ff4fa3" class="t">★</text></svg>
  </div></div>
  <div class="face" id="verso"><div class="dedans">
@@ -206,7 +206,7 @@ const copier=async url=>{try{await navigator.clipboard.writeText(url);dire('Lien
 envoyer.onclick=()=>{const url=location.origin+location.pathname;if(!navigator.share)return copier(url);
  navigator.share({title:'MeffZedd',url}).catch(e=>{if(e.name!=='AbortError'){copier(url)}})};
 // à chaque ouverture ou retour sur l'appli : reprend la dernière version publiée
-const VERSION='b9355823fb';
+const VERSION='f2b7a4b451';
 const verifier=()=>{if(location.protocol!=='https:'||document.visibilityState!=='visible')return;
  fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();
   if(v&&v!==VERSION&&sessionStorage.getItem('v')!==v){sessionStorage.setItem('v',v);location.reload()}}).catch(()=>{})};
