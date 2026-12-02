@@ -1,1 +1,1 @@
-{"name": "MeffZedd", "short_name": "Ma carte", "start_url": "./", "display": "standalone", "orientation": "portrait", "background_color": "#0b0404", "theme_color": "#0b0404", "icons": [{"src": "icone.png", "sizes": "360x360", "type": "image/png"}]}
+{"name": "MeffZedd", "short_name": "Ma carte", "start_url": "./", "display": "standalone", "orientation": "portrait", "background_color": "#f3ebe8", "theme_color": "#f3ebe8", "icons": [{"src": "icone.png", "sizes": "360x360", "type": "image/png"}]}
